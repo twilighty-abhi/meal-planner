@@ -112,6 +112,7 @@ const DEFAULT_APP_STATE = {
 let state = loadAppState();
 let draggedItem = null;
 let draggedLibraryMealId = null;
+let draggedFromDayCard = null;
 let selectedBlock = null;
 let selectedDayCard = null;
 let selectedGroceryContainer = null;
@@ -440,6 +441,44 @@ function getDayName(card) {
   const clone = header.cloneNode(true);
   clone.querySelectorAll('.dsub, .day-date').forEach(node => node.remove());
   return clone.textContent.trim() || 'Day';
+}
+
+function getMealTypeRank(slot) {
+  const typeText = ((slot.querySelector('.meal-type') || {}).textContent || '').trim().toLowerCase();
+
+  if (typeText.includes('breakfast') || typeText.includes('brunch')) {
+    return 100;
+  }
+  if (typeText.includes('lunch')) {
+    return 200;
+  }
+  if (typeText.includes('dinner')) {
+    return 300;
+  }
+  if (typeText.includes('snack') || typeText.includes('tea')) {
+    return 240;
+  }
+
+  // Custom slots are kept between lunch and dinner by default.
+  return 240;
+}
+
+function normalizeDayCardOrder(card) {
+  if (!card) {
+    return;
+  }
+
+  const ranked = [...card.querySelectorAll('.meal-slot')]
+    .map((slot, index) => ({ slot, index, rank: getMealTypeRank(slot) }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index);
+
+  ranked.forEach(entry => card.appendChild(entry.slot));
+}
+
+function normalizeAllDayCardOrders() {
+  document.querySelectorAll('#plan-a .day-card, #plan-b .day-card').forEach(card => {
+    normalizeDayCardOrder(card);
+  });
 }
 
 function parseMinutes(value) {
@@ -842,6 +881,7 @@ function addMealSlotToActiveDay() {
   });
 
   targetCard.appendChild(slot);
+  normalizeDayCardOrder(targetCard);
   setupEditableBoard();
   setSelectedBlock(slot);
   refreshPlannerIntelligence();
@@ -1616,7 +1656,7 @@ function renderFeaturePanel() {
           warnings.map(item => '<div class="warning-item">' + escapeHtml(item) + '</div>').join(''),
         '</div>',
       '</section>',
-      '<section class="pro-card">',
+      '<section class="pro-card pro-card-library">',
         '<div class="pro-card-head">',
           '<h3>Meal library</h3>',
           '<span class="sub">Drag from library into day cards</span>',
@@ -1627,7 +1667,7 @@ function renderFeaturePanel() {
           }).join('') || '<div class="empty">Library is empty. Select a meal slot and click add selected to library.</div>',
         '</div>',
       '</section>',
-      '<section class="pro-card">',
+      '<section class="pro-card pro-card-grocery">',
         '<div class="pro-card-head"><h3>Auto grocery and pantry</h3></div>',
         '<div class="chip-row">',
           '<label class="compact">People <input type="number" min="1" max="10" id="people-count-input" value="' + state.peopleCount + '"></label>',
@@ -1648,7 +1688,7 @@ function renderFeaturePanel() {
           }).join('') || '<div class="empty">Pantry fields appear when groceries are generated.</div>',
         '</div>',
       '</section>',
-      '<section class="pro-card">',
+      '<section class="pro-card pro-card-batch">',
         '<div class="pro-card-head"><h3>Batch checklist</h3></div>',
         '<div class="checklist">',
           checklist.map(task => '<label class="check-item"><input type="checkbox" data-batch-id="' + escapeHtml(task.id) + '" ' + (task.done ? 'checked' : '') + '><span>' + escapeHtml(task.label) + '</span></label>').join('') || '<div class="empty">No batch tasks detected from current week.</div>',
@@ -1668,6 +1708,7 @@ function renderFeaturePanel() {
 
 function refreshPlannerIntelligence() {
   ensureDataIntegrity();
+  normalizeAllDayCardOrders();
   renderFeaturePanel();
   saveAppState();
 }
@@ -1776,6 +1817,7 @@ document.addEventListener('dragstart', event => {
 
   draggedItem = item;
   draggedLibraryMealId = item.dataset.libraryId || null;
+  draggedFromDayCard = item.closest('.day-card') || null;
   item.classList.add('dragging');
   setSelectedBlock(item);
 });
@@ -1784,9 +1826,15 @@ document.addEventListener('dragend', () => {
   if (draggedItem) {
     draggedItem.classList.remove('dragging');
   }
+
+  if (!draggedLibraryMealId) {
+    normalizeAllDayCardOrders();
+  }
+
   clearDropTargets();
   draggedItem = null;
   draggedLibraryMealId = null;
+  draggedFromDayCard = null;
   scheduleSave();
 });
 
@@ -1830,7 +1878,16 @@ document.addEventListener('drop', event => {
     const targetCard = event.target.closest('.day-card');
     if (targetCard) {
       upsertMealFromLibrary(draggedLibraryMealId, targetCard);
+      normalizeDayCardOrder(targetCard);
       updateStatus('meal added from library');
+    }
+  } else {
+    const dropCard = event.target.closest('.day-card');
+    if (draggedFromDayCard) {
+      normalizeDayCardOrder(draggedFromDayCard);
+    }
+    if (dropCard) {
+      normalizeDayCardOrder(dropCard);
     }
   }
   clearDropTargets();

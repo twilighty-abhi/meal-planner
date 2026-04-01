@@ -8,6 +8,7 @@ This guide explains the recommended workflow for weekly planning.
 2. In Calendar Sync, set week start date.
 3. Confirm date badges appear on day cards.
 4. If needed, click quick sync buttons for this week/next week.
+5. You can choose exact future dates directly.
 
 ## 2. Build meal plan
 
@@ -15,6 +16,12 @@ This guide explains the recommended workflow for weekly planning.
 2. Drag and drop meals between days.
 3. Edit meal names and notes inline.
 4. Duplicate commonly used meals.
+
+### Daily order lock (important)
+
+- Meal order is enforced as breakfast, lunch, dinner.
+- If you drag a slot into wrong order, it auto-corrects.
+- You can still add extra slots; custom/snack/tea types are kept between lunch and dinner.
 
 ## 3. Add meal intelligence
 
@@ -71,6 +78,11 @@ This guide explains the recommended workflow for weekly planning.
 
 - Hard refresh once (Ctrl+F5)
 - Re-open the planner page and set dates again
+
+### Meals move after drag
+
+- This is expected if dragged order breaks breakfast/lunch/dinner rule
+- The planner auto-normalizes day order to keep structure consistent
 
 ### Drag-and-drop not working
 

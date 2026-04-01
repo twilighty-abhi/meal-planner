@@ -8,7 +8,10 @@ A fully editable meal planner built with plain HTML, CSS, and JavaScript.
 - Drag-and-drop between planner sections
 - Week A / Week B planning tabs
 - Calendar date sync for week cards
+- Exact manual week start dates (future planning supported)
 - Meal metadata (time, calories, protein, cost)
+- Locked meal order per day (breakfast -> lunch -> dinner)
+- Extra slots supported between lunch and dinner (custom/snack/tea)
 - Auto grocery list generation
 - Pantry-aware grocery reduction
 - Budget and nutrition insights
@@ -53,6 +56,12 @@ Toolbar actions include:
 - save snapshot
 - print
 
+Main planner layout behavior:
+
+- Main weekly plan appears directly below controls
+- Pro analytics/intelligence cards appear below the main plan
+- Meal library card is expanded and full-width
+
 ## Keyboard shortcuts
 
 - Ctrl+S: save
@@ -68,6 +77,14 @@ Use the Calendar Sync card in the info panel:
 - Set Week A and Week B start dates manually
 - Or use quick sync buttons for current and next week
 - Day cards display real dates and highlight today when mapped
+- Chosen date is respected exactly (not auto-snapped to Sunday)
+
+## Meal slot ordering rules
+
+- Within each day, slots are auto-ordered as breakfast, lunch, dinner
+- Dragging to a wrong order auto-corrects after drop
+- Additional custom slots are allowed and stay between lunch and dinner
+- This keeps structure consistent while still allowing flexibility
 
 ## Backup and migration
 

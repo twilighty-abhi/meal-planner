@@ -1,0 +1,951 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap');
+
+:root{
+  --font-sans:"Sora","Trebuchet MS","Segoe UI",sans-serif;
+  --color-bg-page:#f4f0e8;
+  --color-bg-page-accent:#f7f6f2;
+  --color-background-primary:#fffefb;
+  --color-background-secondary:#f5f1e8;
+  --color-text-primary:#292722;
+  --color-text-secondary:#59564e;
+  --color-text-tertiary:#7f7a6d;
+  --color-border-primary:#6c675b;
+  --color-border-secondary:#c9c3b5;
+  --color-border-tertiary:#dfd8ca;
+  --border-radius-md:10px;
+  --border-radius-lg:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--font-sans);
+  color:var(--color-text-primary);
+  background:
+    radial-gradient(circle at 5% 0,#f7d7b338,transparent 40%),
+    radial-gradient(circle at 95% 95%,#b6d8c83d,transparent 38%),
+    linear-gradient(180deg,var(--color-bg-page-accent) 0%,var(--color-bg-page) 100%);
+  padding:1.25rem;
+}
+
+.wrap{
+  max-width:1360px;
+  margin:0 auto;
+  padding:1.25rem;
+  border:1px solid var(--color-border-tertiary);
+  border-radius:20px;
+  background:var(--color-background-primary);
+  box-shadow:0 8px 32px #312f2912;
+}
+
+.section-label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--color-text-tertiary);text-transform:uppercase;margin:0 0 .9rem}
+.tab-row{display:flex;gap:9px;margin-bottom:1rem;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:var(--border-radius-md);border:1px solid var(--color-border-secondary);font-size:13px;font-weight:600;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:.18s ease}
+.tab:hover{transform:translateY(-1px);border-color:#a29c8d}
+.tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.plan{display:none}
+.plan.active{display:block}
+
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.day-card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;min-height:100%}
+.day-card.sunday{border-color:#d2824f;border-width:1px;box-shadow:inset 0 0 0 1px #f0cfb7}
+.day-head{padding:9px 10px;font-size:12px;font-weight:700;color:var(--color-text-primary);border-bottom:1px solid var(--color-border-tertiary);background:#fff8f0}
+.day-head .dsub{font-size:10px;color:var(--color-text-tertiary);font-weight:500;margin-top:2px}
+.meal-slot{padding:8px 10px;border-bottom:1px solid var(--color-border-tertiary);transition:background .15s ease}
+.meal-slot:hover{background:#f8f5ee}
+.meal-slot:last-child{border-bottom:none}
+.meal-type{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--color-text-tertiary);text-transform:uppercase;margin-bottom:3px}
+.meal-name{font-size:13px;font-weight:600;color:var(--color-text-primary);line-height:1.35}
+.meal-note{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.35}
+.meal-tag{font-size:10px;padding:2px 7px;border-radius:999px;display:inline-block;margin-top:5px;font-weight:600}
+.tag-batch{background:#deecff;color:#235987}
+.tag-buy{background:#ffebd3;color:#8d5511}
+.tag-fresh{background:#dff0d8;color:#345f16}
+.tag-out{background:#ffebd3;color:#8d5511}
+.tag-reuse{background:#ebe8ff;color:#4d43b1}
+.tag-quick{background:#efede7;color:#53514c}
+
+.reuse-flow{margin-bottom:14px}
+.reuse-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:1px solid var(--color-border-tertiary);padding:.85rem 1rem;margin-bottom:8px}
+.reuse-card .rc-head{font-size:13px;font-weight:700;color:var(--color-text-primary);margin-bottom:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.reuse-card .rc-badge{font-size:9px;padding:3px 7px;border-radius:999px;background:#deecff;color:#235987;font-weight:700}
+.reuse-chain{display:flex;align-items:flex-start;gap:0;flex-wrap:wrap}
+.reuse-step{font-size:11px;color:var(--color-text-secondary);padding:5px 10px;background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);line-height:1.4}
+.reuse-arrow{font-size:14px;color:var(--color-text-tertiary);padding:4px 6px;align-self:center}
+
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.125rem}
+.card-title{font-size:13px;font-weight:700;color:var(--color-text-secondary);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.grocery-section{margin-bottom:10px}
+.grocery-section .gs-head{font-size:11px;font-weight:700;color:var(--color-text-secondary);margin-bottom:7px;padding-bottom:4px;border-bottom:1px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.06em}
+.grocery-items{display:flex;flex-wrap:wrap;gap:6px}
+.grocery-item{font-size:11px;padding:4px 9px;background:var(--color-background-secondary);border-radius:999px;color:var(--color-text-secondary);border:1px solid #e8e1d3}
+.grocery-item.shared{background:#ebe8ff;color:#4d43b1;border-color:#ddd8ff}
+
+.tip-list{list-style:none}
+.tip-list li{font-size:12px;color:var(--color-text-secondary);padding:8px 0;border-bottom:1px solid var(--color-border-tertiary);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.tip-list li:last-child{border-bottom:none}
+.tip-num{font-size:11px;font-weight:700;color:var(--color-text-tertiary);flex-shrink:0;width:16px}
+
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+.legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+.cost-bar{display:flex;align-items:center;justify-content:space-between;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.8rem 1rem;margin-top:12px}
+.cost-bar .cv{font-size:31px;font-weight:700;color:#335f15;line-height:1}
+.cost-bar .cl{font-size:12px;font-weight:600;color:var(--color-text-secondary)}
+.cost-bar .cs{font-size:11px;color:var(--color-text-tertiary);margin-top:3px}
+
+.note-box{background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.85rem 1rem;font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:11px}
+.note-box strong{color:var(--color-text-primary);font-weight:700}
+
+.editor-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 9px;border:1px dashed #cbc2b1;background:#f8f3e9;border-radius:12px}
+.tool-btn{padding:6px 10px;border:1px solid var(--color-border-secondary);border-radius:10px;font-size:11px;font-weight:600;background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;transition:.15s ease}
+.tool-btn:hover{border-color:var(--color-border-primary);color:var(--color-text-primary);transform:translateY(-1px)}
+.tool-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tool-note{font-size:11px;color:var(--color-text-tertiary)}
+.tool-status{font-size:11px;color:#235987;font-weight:600}
+.tool-input{display:none}
+
+.dnd-item{cursor:grab}
+.dnd-item.dragging{opacity:.45;cursor:grabbing}
+.drop-target{outline:1px dashed #235987;outline-offset:2px}
+.selected-block{box-shadow:inset 0 0 0 1px #235987}
+.selected-zone{border-color:#235987 !important}
+[contenteditable="true"]{outline:none}
+[contenteditable="true"]:focus{background:rgba(35,89,135,.1);border-radius:4px}
+
+@media (max-width:1250px){
+  .day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+@media (max-width:950px){
+  body{padding:.75rem}
+  .wrap{padding:.9rem}
+  .day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:1fr}
+  .cost-bar .cv{font-size:25px}
+}
+
+@media (max-width:620px){
+  .day-grid{grid-template-columns:1fr}
+  .tab-row{gap:6px}
+  .tab{padding:7px 10px;font-size:12px}
+  .editor-tools{gap:6px}
+}
+</style>
+
+<div class="wrap">
+
+<div class="section-label">alternating meal plans — repurpose edition</div>
+<div class="tab-row">
+  <button class="tab active" onclick="switchPlan('a',this)">Week A</button>
+  <button class="tab" onclick="switchPlan('b',this)">Week B</button>
+  <button class="tab" onclick="switchPlan('reuse',this)">Repurposing logic</button>
+  <button class="tab" onclick="switchPlan('grocery',this)">Grocery lists</button>
+  <button class="tab" onclick="switchPlan('batch',this)">Sunday guide</button>
+</div>
+
+<div class="editor-tools">
+  <button id="undo-btn" class="tool-btn" onclick="undoPlannerChange()">undo</button>
+  <button id="redo-btn" class="tool-btn" onclick="redoPlannerChange()">redo</button>
+  <button class="tool-btn" onclick="addMealSlotToActiveDay()">+ add meal slot</button>
+  <button class="tool-btn" onclick="addGroceryItem()">+ add grocery chip</button>
+  <button class="tool-btn" onclick="duplicateSelectedBlock()">duplicate selected</button>
+  <button class="tool-btn" onclick="deleteSelectedBlock()">delete selected</button>
+  <button class="tool-btn" onclick="savePlannerState()">save</button>
+  <button class="tool-btn" onclick="exportPlannerState()">export json</button>
+  <button class="tool-btn" onclick="triggerImportPlannerState()">import json</button>
+  <button class="tool-btn" onclick="resetPlannerState()">reset</button>
+  <input id="import-state-file" class="tool-input" type="file" accept="application/json" onchange="importPlannerState(event)">
+  <span class="tool-note">Click text to edit. Drag cards/chips/meal slots across categories.</span>
+  <span id="tool-status" class="tool-status"></span>
+</div>
+
+<div id="plan-a" class="plan active">
+  <div class="note-box"><strong>Week A base:</strong> Dal as the anchor — cook once Sunday, use in 3 forms across the week. Egg is the mid-week protein. Chicken on Saturday.</div>
+  <div class="legend-row">
+    <span class="legend-item"><span class="legend-dot" style="background:#185fa5"></span>batch cooked</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#534ab7"></span>reused from batch</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#854f0b"></span>buy from shop</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#3b6d11"></span>fresh cook</span>
+  </div>
+  <div class="day-grid">
+    <div class="day-card sunday">
+      <div class="day-head">Sun<div class="dsub">cook + out</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Idli + sambar</div><span class="meal-tag tag-buy">buy idli</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Eat out</div><span class="meal-tag tag-out">out</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner + batch</div><div class="meal-name">Dal + rice</div><div class="meal-note">cook big pot of dal + rice</div><span class="meal-tag tag-batch">batch</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Mon<div class="dsub">easy day</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Puttu + kadala curry</div><div class="meal-note">buy puttu, make kadala from dal batch</div><span class="meal-tag tag-buy">buy puttu</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + dal (batch)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Dal tadka + roti</div><div class="meal-note">same dal, fresh tadka on top</div><span class="meal-tag tag-reuse">reuse dal</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Tue<div class="dsub">egg day</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Egg omelette + bread</div><span class="meal-tag tag-fresh">15 min</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + dal (last of batch)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Egg curry + rice</div><div class="meal-note">cook extra egg curry for Wed lunch</div><span class="meal-tag tag-batch">cook extra</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Wed<div class="dsub">variety</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Appam + egg curry</div><div class="meal-note">buy appam, reuse Tue egg curry</div><span class="meal-tag tag-buy">buy appam</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + egg curry (leftover)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Veg fried rice</div><div class="meal-note">use leftover rice + whatever veg</div><span class="meal-tag tag-reuse">reuse rice</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Thu<div class="dsub">fresh cook</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Idli + sambar</div><span class="meal-tag tag-buy">buy</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Ghee rice + raita</div><span class="meal-tag tag-fresh">25 min</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Fish curry + rice</div><div class="meal-note">cook extra for Fri lunch</div><span class="meal-tag tag-batch">cook extra</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Fri<div class="dsub">light</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Banana + bread + peanut butter</div><span class="meal-tag tag-quick">5 min</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + fish curry (leftover)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Roti + potato sabzi</div><span class="meal-tag tag-fresh">30 min</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Sat<div class="dsub">meat day</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Puttu + banana</div><span class="meal-tag tag-buy">buy puttu</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Chicken curry + rice</div><div class="meal-note">cook extra for Sun breakfast</div><span class="meal-tag tag-batch">cook extra</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Curd rice + pickle</div><span class="meal-tag tag-quick">5 min</span></div>
+    </div>
+  </div>
+  <div class="cost-bar"><div><div class="cl">estimated weekly grocery cost</div><div class="cs">bought items (puttu/idli/appam) ≈ ₹80–100 extra</div></div><div class="cv">₹700 – 850</div></div>
+</div>
+
+<div id="plan-b" class="plan">
+  <div class="note-box"><strong>Week B base:</strong> Rajma as the anchor (soak Sat night). Chicken mid-week for 2 meals. Dal comes back lightly at the end.</div>
+  <div class="legend-row">
+    <span class="legend-item"><span class="legend-dot" style="background:#185fa5"></span>batch cooked</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#534ab7"></span>reused from batch</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#854f0b"></span>buy from shop</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#3b6d11"></span>fresh cook</span>
+  </div>
+  <div class="day-grid">
+    <div class="day-card sunday">
+      <div class="day-head">Sun<div class="dsub">cook + out</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Appam + Sat chicken curry</div><div class="meal-note">buy appam, reuse last week's chicken</div><span class="meal-tag tag-buy">buy appam</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Eat out</div><span class="meal-tag tag-out">out</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner + batch</div><div class="meal-name">Rajma + rice</div><div class="meal-note">rajma soaked Sat night, cook Sunday</div><span class="meal-tag tag-batch">batch</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Mon<div class="dsub">easy day</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Oats + banana + boiled egg</div><span class="meal-tag tag-quick">10 min</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + rajma (batch)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Rajma + roti</div><div class="meal-note">same rajma, different format</div><span class="meal-tag tag-reuse">reuse rajma</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Tue<div class="dsub">chicken</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Idli + sambar</div><span class="meal-tag tag-buy">buy</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + rajma (last of batch)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Chicken stir fry + rice</div><div class="meal-note">cook extra chicken for Wed</div><span class="meal-tag tag-batch">cook extra</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Wed<div class="dsub">variety</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Bread + egg omelette</div><span class="meal-tag tag-fresh">15 min</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Chicken fried rice</div><div class="meal-note">leftover chicken + leftover rice</div><span class="meal-tag tag-reuse">reuse both</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Hakka noodles (veg)</div><span class="meal-tag tag-fresh">25 min</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Thu<div class="dsub">fresh</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Puttu + banana</div><span class="meal-tag tag-buy">buy puttu</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Matta rice + egg roast</div><div class="meal-note">make extra egg roast for Fri</div><span class="meal-tag tag-batch">cook extra</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Mushroom masala + roti</div><span class="meal-tag tag-fresh">30 min</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Fri<div class="dsub">light</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Banana + peanut butter toast</div><span class="meal-tag tag-quick">5 min</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Rice + egg roast (leftover)</div><span class="meal-tag tag-reuse">reuse</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Dal + roti</div><div class="meal-note">small fresh pot, not batch</div><span class="meal-tag tag-fresh">30 min</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-head">Sat<div class="dsub">meat day</div></div>
+      <div class="meal-slot"><div class="meal-type">breakfast</div><div class="meal-name">Idli + sambar</div><span class="meal-tag tag-buy">buy</span></div>
+      <div class="meal-slot"><div class="meal-type">lunch</div><div class="meal-name">Fish curry + matta rice</div><div class="meal-note">cook extra fish curry for Sun B'fast next week</div><span class="meal-tag tag-batch">cook extra</span></div>
+      <div class="meal-slot"><div class="meal-type">dinner</div><div class="meal-name">Curd rice + pickle</div><span class="meal-tag tag-quick">5 min</span></div>
+    </div>
+  </div>
+  <div class="cost-bar"><div><div class="cl">estimated weekly grocery cost</div><div class="cs">bought items (puttu/idli/appam) ≈ ₹80–100 extra</div></div><div class="cv">₹750 – 900</div></div>
+</div>
+
+<div id="plan-reuse" class="plan">
+  <div class="note-box">Every cook that happens in this plan produces <strong>at least 2 meals</strong>. This is the whole logic. You're not cooking daily — you're cooking smart 3–4 times a week.</div>
+
+  <div class="section-label">Week A — repurpose chains</div>
+  <div class="reuse-flow">
+    <div class="reuse-card">
+      <div class="rc-head">Dal <span class="rc-badge">1 cook → 3 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Sun: cook big pot of dal</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Mon lunch: rice + plain dal</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Mon dinner: dal tadka (add onion + cumin fry on top)</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Tue lunch: rice + remaining dal</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Dal → Kadala for Puttu <span class="rc-badge">side bonus</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Same dal batch, Mon morning</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Add coconut + chilli to a small portion</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Instant kadala curry for bought puttu</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Egg curry <span class="rc-badge">1 cook → 2 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Tue dinner: make egg curry (6 eggs)</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Wed breakfast: appam + egg curry (bought appam)</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Wed lunch: rice + remaining egg curry</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Leftover rice → Fried rice <span class="rc-badge">zero waste</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Any leftover rice from Mon–Tue</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Wed dinner: veg fried rice (10 min)</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Fish curry <span class="rc-badge">1 cook → 2 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Thu dinner: cook fish curry</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Fri lunch: rice + fish curry (leftover)</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Chicken curry <span class="rc-badge">bridge to Week B</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Sat lunch: chicken curry</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Week B Sun breakfast: appam + chicken curry</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Week B — repurpose chains</div>
+  <div class="reuse-flow">
+    <div class="reuse-card">
+      <div class="rc-head">Rajma <span class="rc-badge">1 cook → 3 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Sun: cook big pot (soaked Sat night)</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Mon lunch: rice + rajma</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Mon dinner: roti + rajma</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Tue lunch: rice + rajma (last of it)</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Chicken stir fry <span class="rc-badge">1 cook → 2 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Tue dinner: chicken stir fry + rice</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Wed lunch: chicken fried rice (leftover chicken + rice)</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Egg roast <span class="rc-badge">1 cook → 2 meals</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Thu lunch: matta rice + egg roast (cook 5 eggs)</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Fri lunch: rice + egg roast (leftover)</div>
+      </div>
+    </div>
+    <div class="reuse-card">
+      <div class="rc-head">Fish curry <span class="rc-badge">bridge to Week A</span></div>
+      <div class="reuse-chain">
+        <div class="reuse-step">Sat lunch: fish curry</div>
+        <div class="reuse-arrow">→</div>
+        <div class="reuse-step">Week A Sun/Mon: optional reuse or base for chutney</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="plan-grocery" class="plan">
+  <div class="note-box"><strong>Purple items</strong> are shared across both weeks — buy monthly or keep stocked. Weekly buys are specific to each plan.</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Week A — weekly buy</div>
+      <div class="grocery-section"><div class="gs-head">vegetables</div><div class="grocery-items"><span class="grocery-item">tomato 4</span><span class="grocery-item">onion 4</span><span class="grocery-item">potato 3</span><span class="grocery-item">beans 200g</span><span class="grocery-item">drumstick 1</span><span class="grocery-item">coconut 1</span></div></div>
+      <div class="grocery-section"><div class="gs-head">protein</div><div class="grocery-items"><span class="grocery-item">eggs 8</span><span class="grocery-item">fish 250g</span><span class="grocery-item">chicken 300g</span></div></div>
+      <div class="grocery-section"><div class="gs-head">fresh / dairy</div><div class="grocery-items"><span class="grocery-item">curd 400g</span><span class="grocery-item">bread 1 loaf</span><span class="grocery-item">banana bunch</span></div></div>
+      <div class="grocery-section"><div class="gs-head">from shop (morning)</div><div class="grocery-items"><span class="grocery-item">puttu ×2</span><span class="grocery-item">idli ×2</span><span class="grocery-item">appam ×1</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Week B — weekly buy</div>
+      <div class="grocery-section"><div class="gs-head">vegetables</div><div class="grocery-items"><span class="grocery-item">tomato 4</span><span class="grocery-item">onion 4</span><span class="grocery-item">mushroom 200g</span><span class="grocery-item">capsicum 1</span><span class="grocery-item">cabbage small</span><span class="grocery-item">coconut 1</span></div></div>
+      <div class="grocery-section"><div class="gs-head">protein</div><div class="grocery-items"><span class="grocery-item">eggs 8</span><span class="grocery-item">fish 250g</span><span class="grocery-item">chicken 300g</span></div></div>
+      <div class="grocery-section"><div class="gs-head">fresh / dairy</div><div class="grocery-items"><span class="grocery-item">curd 400g</span><span class="grocery-item">bread 1 loaf</span><span class="grocery-item">banana bunch</span><span class="grocery-item">oats 500g (first time only)</span></div></div>
+      <div class="grocery-section"><div class="gs-head">from shop (morning)</div><div class="grocery-items"><span class="grocery-item">idli ×2</span><span class="grocery-item">appam ×2</span><span class="grocery-item">puttu ×1</span></div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="card-title">monthly staples — keep stocked, buy once</div>
+    <div class="grocery-items">
+      <span class="grocery-item shared">toor dal 500g</span><span class="grocery-item shared">rajma 250g</span><span class="grocery-item shared">rice 3kg</span><span class="grocery-item shared">matta rice 1kg</span><span class="grocery-item shared">roti atta 1kg</span><span class="grocery-item shared">noodles 2 packs</span><span class="grocery-item shared">coconut oil</span><span class="grocery-item shared">ghee small</span><span class="grocery-item shared">mustard seeds</span><span class="grocery-item shared">cumin seeds</span><span class="grocery-item shared">curry leaves</span><span class="grocery-item shared">dried red chilli</span><span class="grocery-item shared">turmeric</span><span class="grocery-item shared">coriander powder</span><span class="grocery-item shared">garam masala</span><span class="grocery-item shared">chilli powder</span><span class="grocery-item shared">peanut butter</span><span class="grocery-item shared">papad</span><span class="grocery-item shared">pickle jar</span><span class="grocery-item shared">soy sauce</span>
+    </div>
+  </div>
+</div>
+
+<div id="plan-batch" class="plan">
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Week A — sunday session (~60 min)</div>
+      <ul class="tip-list">
+        <li><span class="tip-num">1</span><span><strong style="font-weight:500">Dal (toor)</strong> — pressure cook with tomato, onion, turmeric, salt. 3 whistles. Makes 4 portions. This feeds Mon lunch, Mon dinner (tadka), Tue lunch, and Mon breakfast kadala.</span></li>
+        <li><span class="tip-num">2</span><span><strong style="font-weight:500">Rice</strong> — cook 1.5 cups raw. Gives Mon + Tue lunches + Wed fried rice base. Run parallel to dal.</span></li>
+        <li><span class="tip-num">3</span><span><strong style="font-weight:500">Boil 3 eggs</strong> — in the same pressure cooker, separate container. Mon quick breakfast use.</span></li>
+        <li><span class="tip-num">4</span><span><strong style="font-weight:500">Total active time: ~25 min.</strong> Everything else is waiting. Use that time to chop vegetables for the week and store in a box.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Week B — sunday session (~65 min)</div>
+      <ul class="tip-list">
+        <li><span class="tip-num">1</span><span><strong style="font-weight:500">Rajma</strong> — must soak Saturday night (set a reminder). Sunday: pressure cook 5–6 whistles with whole masala. Makes 3–4 portions covering Mon + Tue entirely.</span></li>
+        <li><span class="tip-num">2</span><span><strong style="font-weight:500">Rice</strong> — 1.5 cups raw, runs parallel. Mon + Tue + Thu meals.</span></li>
+        <li><span class="tip-num">3</span><span><strong style="font-weight:500">Boil 3 eggs</strong> — same as Week A, pressure cooker trick.</span></li>
+        <li><span class="tip-num">4</span><span><strong style="font-weight:500">The one rule:</strong> Saturday night, before sleeping — put rajma in water. That's it. Everything else follows on Sunday.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="card-title">daily cooking reality — what you actually do each day</div>
+    <ul class="tip-list">
+      <li><span class="tip-num">M</span><span>Morning: walk to shop, get puttu. Add coconut + chilli to a ladle of dal for kadala — 5 min. Lunch: reheat dal + rice. Dinner: fry onion + cumin in oil, pour over dal = tadka. 10 min.</span></li>
+      <li><span class="tip-num">T</span><span>Morning: eggs + bread, 15 min. Lunch: reheat. Dinner: egg curry — 25 min. Make 5–6 eggs so Wed is covered.</span></li>
+      <li><span class="tip-num">W</span><span>Morning: buy appam, reheat egg curry. Lunch: reheat. Dinner: veg fried rice from leftover rice — 15 min. Easiest day of the week.</span></li>
+      <li><span class="tip-num">T</span><span>Morning: buy puttu + banana. Lunch: ghee rice (20 min) or quick fresh cook. Dinner: fish curry — 35 min, make extra.</span></li>
+      <li><span class="tip-num">F</span><span>Morning: bread + banana, 5 min. Lunch: reheat fish curry. Dinner: roti + sabzi — 30 min. Wind-down day.</span></li>
+      <li><span class="tip-num">S</span><span>Morning: buy idli. Afternoon: chicken curry — your proper cook of the week, 45 min. Make enough to bridge into Sunday. Dinner: curd rice.</span></li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'mealPlannerState.v1';
+const EXPORT_FILE_NAME = 'meal-planner-state.json';
+const HISTORY_LIMIT = 120;
+const DRAG_RULES = [
+  { container: '.day-card', item: '.meal-slot', axis: 'y' },
+  { container: '.reuse-flow', item: '.reuse-card', axis: 'y' },
+  { container: '.grocery-items', item: '.grocery-item', axis: 'x' },
+  { container: '.tip-list', item: 'li', axis: 'y' }
+];
+const EDITABLE_SELECTORS = [
+  '.section-label',
+  '.note-box',
+  '.day-head',
+  '.dsub',
+  '.meal-type',
+  '.meal-name',
+  '.meal-note',
+  '.meal-tag',
+  '.legend-item',
+  '.rc-head',
+  '.rc-badge',
+  '.reuse-step',
+  '.card-title',
+  '.gs-head',
+  '.grocery-item',
+  '.tip-list li span',
+  '.cl',
+  '.cs',
+  '.cv'
+].join(',');
+
+let draggedItem = null;
+let selectedBlock = null;
+let selectedDayCard = null;
+let selectedGroceryContainer = null;
+let saveTimer = null;
+let historyStack = [];
+let historyIndex = -1;
+let isApplyingHistory = false;
+
+loadPlannerState();
+
+function switchPlan(id,el){
+  document.querySelectorAll('.plan').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('plan-'+id).classList.add('active');
+  el.classList.add('active');
+  clearSelection();
+  scheduleSave();
+}
+
+function setupEditableBoard(){
+  document.querySelectorAll(EDITABLE_SELECTORS).forEach(node => {
+    node.setAttribute('contenteditable', 'true');
+    node.setAttribute('spellcheck', 'true');
+  });
+  refreshDraggableItems();
+}
+
+function refreshDraggableItems(){
+  const selector = DRAG_RULES.map(rule => rule.item).join(',');
+  document.querySelectorAll(selector).forEach(item => {
+    item.setAttribute('draggable', 'true');
+    item.classList.add('dnd-item');
+  });
+}
+
+function getMatchingRule(container, item){
+  return DRAG_RULES.find(rule => container.matches(rule.container) && item.matches(rule.item));
+}
+
+function getDropContainer(target){
+  const selector = DRAG_RULES.map(rule => rule.container).join(',');
+  return target.closest(selector);
+}
+
+function getAfterElement(container, selector, axis, event){
+  const siblings = [...container.querySelectorAll(selector)].filter(node => node !== draggedItem);
+  let closest = null;
+  let closestOffset = Number.NEGATIVE_INFINITY;
+
+  siblings.forEach(node => {
+    const box = node.getBoundingClientRect();
+    const offset = axis === 'x'
+      ? event.clientX - box.left - box.width / 2
+      : event.clientY - box.top - box.height / 2;
+
+    if (offset < 0 && offset > closestOffset) {
+      closestOffset = offset;
+      closest = node;
+    }
+  });
+
+  return closest;
+}
+
+function clearDropTargets(){
+  document.querySelectorAll('.drop-target').forEach(node => node.classList.remove('drop-target'));
+}
+
+function setSelectedBlock(block){
+  if (selectedBlock) {
+    selectedBlock.classList.remove('selected-block');
+  }
+  selectedBlock = block;
+  if (selectedBlock) {
+    selectedBlock.classList.add('selected-block');
+  }
+}
+
+function clearSelection(){
+  if (selectedBlock) {
+    selectedBlock.classList.remove('selected-block');
+  }
+  if (selectedDayCard) {
+    selectedDayCard.classList.remove('selected-zone');
+  }
+  if (selectedGroceryContainer) {
+    selectedGroceryContainer.classList.remove('selected-zone');
+  }
+  selectedBlock = null;
+  selectedDayCard = null;
+  selectedGroceryContainer = null;
+}
+
+function setSelectedDayCard(card){
+  if (selectedDayCard) {
+    selectedDayCard.classList.remove('selected-zone');
+  }
+  selectedDayCard = card;
+  if (selectedDayCard) {
+    selectedDayCard.classList.add('selected-zone');
+  }
+}
+
+function setSelectedGroceryContainer(container){
+  if (selectedGroceryContainer) {
+    selectedGroceryContainer.classList.remove('selected-zone');
+  }
+  selectedGroceryContainer = container;
+  if (selectedGroceryContainer) {
+    selectedGroceryContainer.classList.add('selected-zone');
+  }
+}
+
+function updateStatus(message){
+  const status = document.getElementById('tool-status');
+  if (!status) {
+    return;
+  }
+  status.textContent = message;
+  window.setTimeout(() => {
+    if (status.textContent === message) {
+      status.textContent = '';
+    }
+  }, 1800);
+}
+
+function scheduleSave(){
+  window.clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(savePlannerState, 250);
+}
+
+function getCleanWrapHTML(){
+  const wrap = document.querySelector('.wrap');
+  const clone = wrap.cloneNode(true);
+  clone.querySelectorAll('.selected-block, .selected-zone, .drop-target, .dragging').forEach(node => {
+    node.classList.remove('selected-block', 'selected-zone', 'drop-target', 'dragging');
+  });
+  const statusNode = clone.querySelector('#tool-status');
+  if (statusNode) {
+    statusNode.textContent = '';
+  }
+  return clone.innerHTML;
+}
+
+function syncHistoryButtons(){
+  const undoBtn = document.getElementById('undo-btn');
+  const redoBtn = document.getElementById('redo-btn');
+  if (undoBtn) {
+    undoBtn.disabled = historyIndex <= 0;
+  }
+  if (redoBtn) {
+    redoBtn.disabled = historyIndex >= historyStack.length - 1;
+  }
+}
+
+function pushHistorySnapshot(snapshot, force){
+  if (isApplyingHistory) {
+    return;
+  }
+
+  const nextSnapshot = snapshot || getCleanWrapHTML();
+  const currentSnapshot = historyStack[historyIndex];
+  if (!force && currentSnapshot === nextSnapshot) {
+    syncHistoryButtons();
+    return;
+  }
+
+  historyStack = historyStack.slice(0, historyIndex + 1);
+  historyStack.push(nextSnapshot);
+
+  if (historyStack.length > HISTORY_LIMIT) {
+    historyStack.shift();
+  }
+
+  historyIndex = historyStack.length - 1;
+  syncHistoryButtons();
+}
+
+function initializeHistory(){
+  historyStack = [];
+  historyIndex = -1;
+  pushHistorySnapshot(getCleanWrapHTML(), true);
+}
+
+function applyHistorySnapshot(index){
+  if (index < 0 || index >= historyStack.length) {
+    return;
+  }
+
+  isApplyingHistory = true;
+  document.querySelector('.wrap').innerHTML = historyStack[index];
+  isApplyingHistory = false;
+  historyIndex = index;
+
+  clearSelection();
+  setupEditableBoard();
+  localStorage.setItem(STORAGE_KEY, historyStack[index]);
+  syncHistoryButtons();
+}
+
+function undoPlannerChange(){
+  if (historyIndex <= 0) {
+    updateStatus('nothing to undo');
+    return;
+  }
+  applyHistorySnapshot(historyIndex - 1);
+  updateStatus('undo');
+}
+
+function redoPlannerChange(){
+  if (historyIndex >= historyStack.length - 1) {
+    updateStatus('nothing to redo');
+    return;
+  }
+  applyHistorySnapshot(historyIndex + 1);
+  updateStatus('redo');
+}
+
+function savePlannerState(){
+  const snapshot = getCleanWrapHTML();
+  localStorage.setItem(STORAGE_KEY, snapshot);
+  pushHistorySnapshot(snapshot);
+  updateStatus('saved');
+}
+
+function loadPlannerState(){
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    document.querySelector('.wrap').innerHTML = saved;
+  }
+}
+
+function resetPlannerState(){
+  localStorage.removeItem(STORAGE_KEY);
+  window.location.reload();
+}
+
+function addMealSlotToActiveDay(){
+  const activePlan = document.querySelector('.plan.active');
+  const targetCard = selectedDayCard && selectedDayCard.closest('.plan') === activePlan
+    ? selectedDayCard
+    : activePlan && activePlan.querySelector('.day-card');
+
+  if (!targetCard) {
+    updateStatus('open Week A or Week B first');
+    return;
+  }
+
+  const slot = document.createElement('div');
+  slot.className = 'meal-slot';
+  slot.innerHTML = '<div class="meal-type">meal</div><div class="meal-name">New meal</div><div class="meal-note">edit details</div><span class="meal-tag tag-fresh">fresh</span>';
+  targetCard.appendChild(slot);
+  setupEditableBoard();
+  setSelectedBlock(slot);
+  updateStatus('meal slot added');
+  scheduleSave();
+}
+
+function addGroceryItem(){
+  const activePlan = document.querySelector('.plan.active');
+  const targetContainer = selectedGroceryContainer && selectedGroceryContainer.closest('.plan') === activePlan
+    ? selectedGroceryContainer
+    : activePlan && activePlan.querySelector('.grocery-items');
+
+  if (!targetContainer) {
+    updateStatus('open Grocery lists first');
+    return;
+  }
+
+  const chip = document.createElement('span');
+  chip.className = 'grocery-item';
+  chip.textContent = 'new item';
+  targetContainer.appendChild(chip);
+  setupEditableBoard();
+  setSelectedBlock(chip);
+  updateStatus('grocery chip added');
+  scheduleSave();
+}
+
+function duplicateSelectedBlock(){
+  if (!selectedBlock) {
+    updateStatus('select a block first');
+    return;
+  }
+  const copy = selectedBlock.cloneNode(true);
+  selectedBlock.insertAdjacentElement('afterend', copy);
+  setupEditableBoard();
+  setSelectedBlock(copy);
+  updateStatus('duplicated');
+  scheduleSave();
+}
+
+function exportPlannerState(){
+  const payload = {
+    type: 'meal-planner-state',
+    version: 1,
+    savedAt: new Date().toISOString(),
+    html: getCleanWrapHTML()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = EXPORT_FILE_NAME;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  updateStatus('exported');
+}
+
+function triggerImportPlannerState(){
+  const input = document.getElementById('import-state-file');
+  if (input) {
+    input.click();
+  }
+}
+
+function importPlannerState(event){
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+
+  if (!file) {
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed || parsed.type !== 'meal-planner-state' || typeof parsed.html !== 'string') {
+        throw new Error('invalid state');
+      }
+
+      document.querySelector('.wrap').innerHTML = parsed.html;
+      clearSelection();
+      setupEditableBoard();
+      initializeHistory();
+      savePlannerState();
+      updateStatus('imported');
+    } catch (error) {
+      updateStatus('invalid file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function deleteSelectedBlock(){
+  if (!selectedBlock) {
+    updateStatus('select a block first');
+    return;
+  }
+  selectedBlock.remove();
+  selectedBlock = null;
+  updateStatus('deleted');
+  scheduleSave();
+}
+
+document.addEventListener('dragstart', event => {
+  const selector = DRAG_RULES.map(rule => rule.item).join(',');
+  const item = event.target.closest(selector);
+  if (!item) {
+    return;
+  }
+  draggedItem = item;
+  item.classList.add('dragging');
+  setSelectedBlock(item);
+});
+
+document.addEventListener('dragend', () => {
+  if (draggedItem) {
+    draggedItem.classList.remove('dragging');
+  }
+  clearDropTargets();
+  draggedItem = null;
+  scheduleSave();
+});
+
+document.addEventListener('dragover', event => {
+  if (!draggedItem) {
+    return;
+  }
+  const container = getDropContainer(event.target);
+  if (!container) {
+    return;
+  }
+  const rule = getMatchingRule(container, draggedItem);
+  if (!rule) {
+    return;
+  }
+
+  event.preventDefault();
+  clearDropTargets();
+  container.classList.add('drop-target');
+
+  const afterElement = getAfterElement(container, rule.item, rule.axis, event);
+  if (afterElement) {
+    container.insertBefore(draggedItem, afterElement);
+  } else {
+    container.appendChild(draggedItem);
+  }
+});
+
+document.addEventListener('drop', () => {
+  clearDropTargets();
+});
+
+document.addEventListener('click', event => {
+  const selected = event.target.closest('.meal-slot, .reuse-card, .grocery-item, .tip-list li');
+  if (selected) {
+    setSelectedBlock(selected);
+  }
+
+  const dayCard = event.target.closest('.day-card');
+  if (dayCard && !event.target.closest('.meal-slot')) {
+    setSelectedDayCard(dayCard);
+  }
+
+  const groceryItems = event.target.closest('.grocery-items');
+  if (groceryItems) {
+    setSelectedGroceryContainer(groceryItems);
+  }
+
+  if (!selected && !dayCard && !groceryItems && !event.target.closest('.tool-btn')) {
+    clearSelection();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  const active = document.activeElement;
+  const isEditingText = active && active.isContentEditable;
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    savePlannerState();
+    return;
+  }
+
+  if (!isEditingText && (event.ctrlKey || event.metaKey)) {
+    const pressed = event.key.toLowerCase();
+    if (pressed === 'z') {
+      event.preventDefault();
+      if (event.shiftKey) {
+        redoPlannerChange();
+      } else {
+        undoPlannerChange();
+      }
+      return;
+    }
+    if (pressed === 'y') {
+      event.preventDefault();
+      redoPlannerChange();
+      return;
+    }
+    if (pressed === 'd' && selectedBlock) {
+      event.preventDefault();
+      duplicateSelectedBlock();
+      return;
+    }
+  }
+
+  if (event.key === 'Delete' && selectedBlock && !isEditingText) {
+    deleteSelectedBlock();
+  }
+});
+
+document.addEventListener('input', event => {
+  if (event.target.closest('.wrap')) {
+    scheduleSave();
+  }
+});
+
+setupEditableBoard();
+initializeHistory();
+syncHistoryButtons();
+</script>

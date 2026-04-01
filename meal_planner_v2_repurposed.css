@@ -40,17 +40,26 @@ body{
 
 .section-label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--color-text-tertiary);text-transform:uppercase;margin:0 0 .9rem}
 .tab-row{display:flex;gap:9px;margin-bottom:1rem;flex-wrap:wrap}
-.tab{padding:8px 16px;border-radius:var(--border-radius-md);border:1px solid var(--color-border-secondary);font-size:13px;font-weight:600;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:.18s ease}
+.tab{padding:8px 16px;border-radius:var(--border-radius-md);border:1px solid var(--color-border-secondary);font-size:13px;font-weight:600;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);transition:.18s ease;text-decoration:none;display:inline-flex;align-items:center}
 .tab:hover{transform:translateY(-1px);border-color:#a29c8d}
 .tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.guide-link{background:linear-gradient(120deg,#f4f9f5,#fdf7ef);border-color:#b9cbbd;animation:guidePulse 2.2s ease-in-out infinite}
+
+@keyframes guidePulse{
+  0%{box-shadow:0 0 0 0 #86a98c55}
+  70%{box-shadow:0 0 0 7px #86a98c00}
+  100%{box-shadow:0 0 0 0 #86a98c00}
+}
 .plan{display:none}
 .plan.active{display:block}
 
 .day-grid{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px;margin-bottom:12px}
 .day-card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;min-height:100%}
 .day-card.sunday{border-color:#d2824f;border-width:1px;box-shadow:inset 0 0 0 1px #f0cfb7}
+.day-card.today-date{border-color:#6ba48f;box-shadow:0 0 0 1px #9ec6b8 inset}
 .day-head{padding:9px 10px;font-size:12px;font-weight:700;color:var(--color-text-primary);border-bottom:1px solid var(--color-border-tertiary);background:#fff8f0}
 .day-head .dsub{font-size:10px;color:var(--color-text-tertiary);font-weight:500;margin-top:2px}
+.day-date{display:inline-flex;margin-left:8px;padding:2px 7px;border-radius:999px;background:#e3efe9;color:#2f6a58;font-size:10px;font-weight:600;vertical-align:middle}
 .meal-slot{padding:8px 10px;border-bottom:1px solid var(--color-border-tertiary);transition:background .15s ease}
 .meal-slot:hover{background:#f8f5ee}
 .meal-slot:last-child{border-bottom:none}
@@ -132,4 +141,71 @@ body{
   .tab-row{gap:6px}
   .tab{padding:7px 10px;font-size:12px}
   .editor-tools{gap:6px}
+}
+
+.planner-pro-panel{margin:0 0 14px}
+.pro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pro-card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:12px;padding:10px 11px}
+.pro-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pro-card-head h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-secondary)}
+.sub{font-size:10px;color:var(--color-text-tertiary)}
+
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:7px}
+.metric-item{background:var(--color-background-secondary);border:1px solid #e7ddcb;border-radius:10px;padding:7px}
+.metric-label{font-size:10px;color:var(--color-text-tertiary)}
+.metric-value{font-size:13px;color:var(--color-text-primary);font-weight:700;margin-top:2px}
+
+.day-load-list{display:flex;flex-direction:column;gap:5px}
+.day-load-item{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--color-text-secondary);border-bottom:1px dashed #e3dbcd;padding:4px 0}
+.day-load-item:last-child{border-bottom:none}
+
+.warning-list{display:flex;flex-direction:column;gap:5px}
+.warning-item{font-size:11px;color:#7f4c1f;background:#fff4e8;border:1px solid #f0d8be;border-radius:9px;padding:5px 8px}
+
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{border:1px solid #ccbfa9;background:#fffdf8;color:#5d5a52;border-radius:9px;padding:4px 8px;font-size:10px;font-weight:600;cursor:pointer}
+.mini-btn:hover{border-color:#9f988a;color:#2a2823}
+.mini-danger{border-color:#d5a39a;color:#8f2d24;background:#fff3f1}
+
+.library-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto;padding-right:2px}
+.library-meal{border:1px solid #e5dbc8;border-radius:10px;padding:7px;background:#fefcf6}
+.library-name{font-size:12px;font-weight:700;color:var(--color-text-primary);margin-bottom:2px}
+.library-meta{font-size:10px;color:var(--color-text-tertiary);margin-bottom:6px}
+
+.section-list{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto}
+.section-block{border:1px solid #e7dcc8;border-radius:10px;padding:6px;background:#fffdf8}
+.section-title{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-tertiary);margin-bottom:5px}
+.grocery-row{display:grid;grid-template-columns:auto 1.3fr .9fr .8fr auto;gap:7px;align-items:center;font-size:11px;color:var(--color-text-secondary);padding:3px 0}
+
+.compact{font-size:10px;color:var(--color-text-secondary);display:flex;align-items:center;gap:4px;background:#f8f4eb;border:1px solid #e8dfd0;border-radius:8px;padding:4px 6px}
+.compact input{width:62px;border:1px solid #d6cab5;border-radius:6px;padding:2px 5px;background:#fffdf8;font-size:11px}
+.compact input[type="date"]{width:138px}
+
+.pantry-grid{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;gap:7px;align-items:flex-start;font-size:11px;color:var(--color-text-secondary)}
+
+.snapshot-list{display:flex;flex-direction:column;gap:6px}
+.snapshot-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #e6ddcd;background:#fdfaf4;border-radius:10px;padding:7px}
+
+.empty{font-size:11px;color:var(--color-text-tertiary);padding:6px 0}
+
+@media (max-width:1100px){
+  .pro-grid{grid-template-columns:1fr}
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:680px){
+  .metric-grid{grid-template-columns:1fr}
+  .grocery-row{grid-template-columns:auto 1fr;row-gap:4px}
+}
+
+@media print{
+  body{background:#fff;padding:0}
+  .editor-tools,.planner-pro-panel,.tab-row{display:none !important}
+  .wrap{max-width:100%;border:none;box-shadow:none;padding:0}
+  .plan{display:block !important;page-break-inside:avoid}
+  .day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .day-card{break-inside:avoid}
 }

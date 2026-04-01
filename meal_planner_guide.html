@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal Planner Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f3efe6;
+      --bg-soft:#f8f6f0;
+      --panel:#fffef9;
+      --ink:#2d2a24;
+      --ink-soft:#686356;
+      --line:#ddd4c4;
+      --accent:#2c6e63;
+      --accent-soft:#dcefea;
+      --warn:#8f4f24;
+      --warn-bg:#faeee3;
+      --radius:14px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      font-family:"Sora","Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 0 0,#ebd8bb44,transparent 40%),
+        radial-gradient(circle at 100% 100%,#b8d7cb44,transparent 42%),
+        linear-gradient(180deg,var(--bg-soft),var(--bg));
+      padding:1rem;
+    }
+
+    .shell{
+      max-width:1080px;
+      margin:0 auto;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 35px #1f1b1410;
+    }
+
+    .top{
+      padding:1rem 1.1rem;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .brand{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+
+    .back{
+      text-decoration:none;
+      border:1px solid #b8c6b2;
+      background:#f6fcf7;
+      color:#2f5148;
+      border-radius:10px;
+      padding:7px 12px;
+      font-size:12px;
+      font-weight:600;
+      transition:.18s ease;
+    }
+    .back:hover{transform:translateY(-1px);border-color:#7ba191}
+
+    .hero{
+      padding:1.2rem 1.1rem 1rem;
+      display:grid;
+      grid-template-columns:1.4fr .9fr;
+      gap:14px;
+      align-items:stretch;
+    }
+
+    .hero h1{font-size:26px;line-height:1.15;margin-bottom:10px}
+    .hero p{font-size:13px;color:var(--ink-soft);line-height:1.55}
+
+    .float-stack{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg,#fff,#f8f3ea);
+      padding:10px;
+      position:relative;
+      overflow:hidden;
+      min-height:160px;
+    }
+
+    .float-card{
+      position:absolute;
+      left:14px;
+      right:14px;
+      border:1px solid #d7cdb9;
+      border-radius:10px;
+      background:#fff;
+      padding:8px 10px;
+      font-size:12px;
+      animation:floatUp 7s infinite;
+      opacity:0;
+      transform:translateY(20px);
+    }
+    .float-card:nth-child(1){top:12px;animation-delay:0s}
+    .float-card:nth-child(2){top:52px;animation-delay:1.8s}
+    .float-card:nth-child(3){top:92px;animation-delay:3.6s}
+
+    @keyframes floatUp{
+      0%,12%{opacity:0;transform:translateY(12px)}
+      20%,55%{opacity:1;transform:translateY(0)}
+      70%,100%{opacity:0;transform:translateY(-10px)}
+    }
+
+    .guide-main{padding:0 1.1rem 1.2rem}
+
+    .step-head{
+      margin:0 0 10px;
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .step-title{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+
+    .step-controls{display:flex;gap:6px;align-items:center}
+
+    .btn{
+      border:1px solid #cbbfa8;
+      background:#fffdf7;
+      color:#4d4a42;
+      border-radius:9px;
+      padding:6px 10px;
+      font-size:11px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .btn:hover{border-color:#9e957f}
+
+    .progress{
+      width:180px;
+      height:8px;
+      border-radius:99px;
+      background:#ece4d6;
+      overflow:hidden;
+      border:1px solid #ddd3c1;
+    }
+
+    .progress > span{
+      display:block;
+      height:100%;
+      width:16.66%;
+      background:linear-gradient(90deg,#5fa093,#2c6e63);
+      transition:width .32s ease;
+    }
+
+    .step-wrap{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:10px;
+      background:#fffdf8;
+    }
+
+    .step{
+      display:none;
+      animation:slideIn .32s ease;
+    }
+    .step.active{display:block}
+
+    @keyframes slideIn{
+      from{opacity:0;transform:translateY(6px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .step h2{font-size:17px;margin-bottom:5px}
+    .step p{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+    .step-list{margin-top:8px;display:grid;gap:7px}
+    .step-item{
+      border:1px solid #e2d9c7;
+      border-radius:10px;
+      padding:8px;
+      font-size:12px;
+      background:#fffcf6;
+    }
+
+    .hint{
+      margin-top:8px;
+      background:var(--warn-bg);
+      border:1px solid #ebd2bb;
+      color:var(--warn);
+      border-radius:10px;
+      padding:7px 9px;
+      font-size:11px;
+      line-height:1.5;
+    }
+
+    .kbd{font-family:monospace;background:#efe7d8;border:1px solid #d8cbb4;border-radius:4px;padding:1px 5px;font-size:11px}
+
+    @media (max-width:850px){
+      .hero{grid-template-columns:1fr}
+    }
+
+    @media (max-width:620px){
+      .progress{width:130px}
+      .hero h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">Meal planner walkthrough</div>
+      <a class="back" href="meal_planner_v2_repurposed.html">Back to planner</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Interactive guide for your planner</h1>
+        <p>
+          This page shows how to use every major feature in your planner workflow, from drag and drop and metadata editing to groceries,
+          leftovers, snapshots, and import/export.
+        </p>
+      </div>
+      <div class="float-stack" aria-hidden="true">
+        <div class="float-card">1) Drag a meal card to another day.</div>
+        <div class="float-card">2) Add metadata to improve nutrition + budget calculations.</div>
+        <div class="float-card">3) Generate groceries and track pantry.</div>
+      </div>
+    </section>
+
+    <section class="guide-main">
+      <div class="step-head">
+        <div class="step-title">Step by step</div>
+        <div class="step-controls">
+          <button class="btn" id="prev-btn" type="button">Prev</button>
+          <button class="btn" id="next-btn" type="button">Next</button>
+          <button class="btn" id="play-btn" type="button">Auto play</button>
+          <div class="progress"><span id="progress-bar"></span></div>
+        </div>
+      </div>
+
+      <div class="step-wrap">
+        <article class="step active">
+          <h2>Step 1: Plan and move meals</h2>
+          <p>Use drag and drop to move meal slots between days. Click any meal text to edit inline.</p>
+          <div class="step-list">
+            <div class="step-item">Select Week A or Week B tab first.</div>
+            <div class="step-item">Drag a meal slot to reorder or move to another day card.</div>
+            <div class="step-item">Use toolbar buttons for add, duplicate, and delete.</div>
+          </div>
+          <div class="hint">Tip: Press <span class="kbd">Delete</span> to remove selected blocks quickly.</div>
+        </article>
+
+        <article class="step">
+          <h2>Step 2: Add meal metadata</h2>
+          <p>Metadata powers analytics and smarter suggestions.</p>
+          <div class="step-list">
+            <div class="step-item">Select a meal slot.</div>
+            <div class="step-item">Click edit meal meta in toolbar.</div>
+            <div class="step-item">Fill prep time, cook time, calories, protein, and cost.</div>
+          </div>
+          <div class="hint">The insights panel updates instantly after metadata changes.</div>
+        </article>
+
+        <article class="step">
+          <h2>Step 3: Use meal library and suggestions</h2>
+          <p>Save reusable meals and quickly drop them into any day.</p>
+          <div class="step-list">
+            <div class="step-item">Select a meal and click add selected to library.</div>
+            <div class="step-item">Drag from library list to any day card.</div>
+            <div class="step-item">Use quick / high protein / budget suggestion buttons.</div>
+          </div>
+          <div class="hint">Great for building repeatable weekly templates.</div>
+        </article>
+
+        <article class="step">
+          <h2>Step 4: Grocery + pantry workflow</h2>
+          <p>Auto grocery items are inferred from planned meals and scaled by people count.</p>
+          <div class="step-list">
+            <div class="step-item">Set people count in the pro panel.</div>
+            <div class="step-item">Update pantry values to reduce needed purchase quantities.</div>
+            <div class="step-item">Mark bought items and edit per-item prices.</div>
+          </div>
+          <div class="hint">Use this to keep weekly costs realistic.</div>
+        </article>
+
+        <article class="step">
+          <h2>Step 5: Automations and repeat rules</h2>
+          <p>Cut manual work with one-click helper actions.</p>
+          <div class="step-list">
+            <div class="step-item">Apply leftovers from cook extra / batch meals.</div>
+            <div class="step-item">Repeat Week A into Week B when needed.</div>
+            <div class="step-item">Repeat breakfasts across the active week.</div>
+          </div>
+          <div class="hint">After automation, fine-tune manually by drag and drop.</div>
+        </article>
+
+        <article class="step">
+          <h2>Step 6: Save, share, and recover</h2>
+          <p>Your board auto-saves, but you also have full recovery and sharing options.</p>
+          <div class="step-list">
+            <div class="step-item">Use save snapshot before large edits.</div>
+            <div class="step-item">Restore from snapshot if needed.</div>
+            <div class="step-item">Export/Import JSON for backup and transfer.</div>
+          </div>
+          <div class="hint">Keyboard shortcuts: <span class="kbd">Ctrl+S</span>, <span class="kbd">Ctrl+Z</span>, <span class="kbd">Ctrl+Shift+Z</span>.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const progress = document.getElementById('progress-bar');
+    const nextBtn = document.getElementById('next-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const playBtn = document.getElementById('play-btn');
+
+    let stepIndex = 0;
+    let autoTimer = null;
+
+    function renderStep(){
+      steps.forEach((step, idx) => step.classList.toggle('active', idx === stepIndex));
+      const pct = ((stepIndex + 1) / steps.length) * 100;
+      progress.style.width = pct + '%';
+      prevBtn.disabled = stepIndex === 0;
+      nextBtn.disabled = stepIndex === steps.length - 1;
+    }
+
+    function nextStep(){
+      stepIndex = Math.min(steps.length - 1, stepIndex + 1);
+      renderStep();
+    }
+
+    function prevStep(){
+      stepIndex = Math.max(0, stepIndex - 1);
+      renderStep();
+    }
+
+    function toggleAuto(){
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        playBtn.textContent = 'Auto play';
+        return;
+      }
+
+      playBtn.textContent = 'Stop';
+      autoTimer = setInterval(() => {
+        if (stepIndex === steps.length - 1) {
+          stepIndex = 0;
+        } else {
+          stepIndex += 1;
+        }
+        renderStep();
+      }, 2400);
+    }
+
+    nextBtn.addEventListener('click', nextStep);
+    prevBtn.addEventListener('click', prevStep);
+    playBtn.addEventListener('click', toggleAuto);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') {
+        nextStep();
+      }
+      if (event.key === 'ArrowLeft') {
+        prevStep();
+      }
+      if (event.key.toLowerCase() === ' ') {
+        event.preventDefault();
+        toggleAuto();
+      }
+    });
+
+    renderStep();
+  </script>
+</body>
+</html>

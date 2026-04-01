@@ -628,6 +628,64 @@ function syncHistoryButtons(){
   }
 }
 
+function ensureEditorTools(){
+  const tools = document.querySelector('.editor-tools');
+  if (!tools) {
+    return;
+  }
+
+  const statusNode = tools.querySelector('#tool-status');
+  const noteNode = tools.querySelector('.tool-note');
+  const anchorNode = noteNode || statusNode || null;
+  const requiredButtons = [
+    { id: 'undo-btn', label: 'undo', onclick: 'undoPlannerChange()' },
+    { id: 'redo-btn', label: 'redo', onclick: 'redoPlannerChange()' },
+    { id: 'duplicate-btn', label: 'duplicate selected', onclick: 'duplicateSelectedBlock()' },
+    { id: 'export-btn', label: 'export json', onclick: 'exportPlannerState()' },
+    { id: 'import-btn', label: 'import json', onclick: 'triggerImportPlannerState()' }
+  ];
+
+  requiredButtons.forEach(button => {
+    if (!document.getElementById(button.id)) {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.id = button.id;
+      node.className = 'tool-btn';
+      node.textContent = button.label;
+      node.setAttribute('onclick', button.onclick);
+      if (anchorNode) {
+        tools.insertBefore(node, anchorNode);
+      } else {
+        tools.appendChild(node);
+      }
+    }
+  });
+
+  if (!document.getElementById('import-state-file')) {
+    const input = document.createElement('input');
+    input.id = 'import-state-file';
+    input.className = 'tool-input';
+    input.type = 'file';
+    input.accept = 'application/json';
+    input.addEventListener('change', importPlannerState);
+    tools.appendChild(input);
+  }
+
+  if (!noteNode) {
+    const hint = document.createElement('span');
+    hint.className = 'tool-note';
+    hint.textContent = 'Click text to edit. Drag cards/chips/meal slots across categories.';
+    tools.appendChild(hint);
+  }
+
+  if (!statusNode) {
+    const status = document.createElement('span');
+    status.id = 'tool-status';
+    status.className = 'tool-status';
+    tools.appendChild(status);
+  }
+}
+
 function pushHistorySnapshot(snapshot, force){
   if (isApplyingHistory) {
     return;
@@ -667,6 +725,7 @@ function applyHistorySnapshot(index){
   isApplyingHistory = false;
   historyIndex = index;
 
+  ensureEditorTools();
   clearSelection();
   setupEditableBoard();
   localStorage.setItem(STORAGE_KEY, historyStack[index]);
@@ -703,6 +762,7 @@ function loadPlannerState(){
   if (saved) {
     document.querySelector('.wrap').innerHTML = saved;
   }
+  ensureEditorTools();
 }
 
 function resetPlannerState(){
@@ -808,6 +868,7 @@ function importPlannerState(event){
       }
 
       document.querySelector('.wrap').innerHTML = parsed.html;
+      ensureEditorTools();
       clearSelection();
       setupEditableBoard();
       initializeHistory();

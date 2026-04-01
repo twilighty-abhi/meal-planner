@@ -310,11 +310,15 @@ function ensureFeaturePanel() {
     panel = document.createElement('div');
     panel.id = 'planner-pro-panel';
     panel.className = 'planner-pro-panel';
-    const tools = document.querySelector('.editor-tools');
-    if (tools) {
-      tools.insertAdjacentElement('afterend', panel);
-    }
   }
+
+  const wrap = document.querySelector('.wrap');
+  if (wrap && panel.parentElement !== wrap) {
+    wrap.appendChild(panel);
+  } else if (wrap) {
+    wrap.appendChild(panel);
+  }
+
   renderFeaturePanel();
 }
 
@@ -339,7 +343,7 @@ function setWeekStartDate(weekKey, dateValue) {
     updateStatus('invalid date');
     return;
   }
-  state.weekStartDates[weekKey] = formatDateInput(getSundayOfWeek(parsed));
+  state.weekStartDates[weekKey] = formatDateInput(parsed);
   refreshPlannerIntelligence();
   savePlannerState({ silent: true });
   updateStatus('calendar synced for Week ' + weekKey.toUpperCase());
@@ -1582,7 +1586,7 @@ function renderFeaturePanel() {
           }).join('') || '<div class="day-load-item"><span>No active week selected</span></div>',
         '</div>',
       '</section>',
-      '<section class="pro-card">',
+      '<section class="pro-card pro-card-main">',
         '<div class="pro-card-head"><h3>Calendar sync</h3><span class="sub">Active: Week ' + activeWeekKey.toUpperCase() + '</span></div>',
         '<div class="chip-row">',
           '<label class="compact">Week A start <input type="date" id="week-a-date-input" value="' + escapeHtml(state.weekStartDates.a) + '"></label>',
@@ -1904,6 +1908,14 @@ document.addEventListener('keydown', event => {
 
 document.addEventListener('input', event => {
   if (event.target.closest('.wrap')) {
+    if (event.target.closest('#planner-pro-panel') && !event.target.isContentEditable) {
+      return;
+    }
+
+    if (!event.target.isContentEditable) {
+      return;
+    }
+
     if (event.target.classList && event.target.classList.contains('meal-name')) {
       const slot = event.target.closest('.meal-slot');
       if (slot) {

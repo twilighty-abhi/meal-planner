@@ -206,10 +206,39 @@ body{
 }
 
 @media print{
+  @page { size: A4 landscape; margin: 10mm; }
   body{background:#fff;padding:0}
   .editor-tools,.planner-pro-panel,.tab-row{display:none !important}
   .wrap{max-width:100%;border:none;box-shadow:none;padding:0}
-  .plan{display:block !important;page-break-inside:avoid}
-  .day-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .day-card{break-inside:avoid}
+  .section-label{font-size:10px;margin:0 0 4px}
+  .plan{display:none !important}
+  #plan-a,#plan-b,#plan-grocery{display:block !important;page-break-inside:avoid}
+  #plan-b,#plan-grocery{break-before:page;page-break-before:always}
+  #plan-grocery .monthly-staples{display:none !important}
+
+  /* Fit complete week (7 days) on one landscape page */
+  .day-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:5px}
+  .day-card{break-inside:avoid;min-height:0}
+  .day-head{padding:4px 5px;font-size:9px}
+  .day-head .dsub{font-size:7px}
+  .day-date{font-size:7px;padding:1px 4px;margin-left:4px}
+  .meal-slot{padding:3px 5px}
+  .meal-type{font-size:7px;margin-bottom:1px}
+  .meal-name{font-size:8px;line-height:1.25}
+  .meal-note{font-size:7px;line-height:1.25;margin-top:0}
+  .meal-tag{font-size:7px;padding:1px 4px;margin-top:2px}
+  .legend-row{margin-bottom:5px;gap:8px}
+  .legend-item{font-size:8px}
+  .legend-dot{width:6px;height:6px}
+  .note-box{font-size:8px;padding:5px 7px;margin-bottom:5px}
+  .cost-bar{margin-top:5px;padding:4px 7px}
+  .cost-bar .cl{font-size:8px}
+  .cost-bar .cs{font-size:7px}
+  .cost-bar .cv{font-size:16px}
+
+  /* Grocery page compact print */
+  #plan-grocery .two-col{gap:8px}
+  #plan-grocery .card{padding:7px 8px}
+  #plan-grocery .card-title{font-size:10px;margin-bottom:6px}
+  #plan-grocery .grocery-item{font-size:8px;padding:2px 6px}
 }

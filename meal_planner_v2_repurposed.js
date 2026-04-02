@@ -351,12 +351,26 @@ function setWeekStartDate(weekKey, dateValue) {
 }
 
 function syncWeekToCurrent(weekKey) {
-  const baseSunday = getSundayOfWeek(new Date());
+  const base = new Date();
   const offset = weekKey === 'b' ? 7 : 0;
-  state.weekStartDates[weekKey] = formatDateInput(addDays(baseSunday, offset));
+  state.weekStartDates[weekKey] = formatDateInput(addDays(base, offset));
   refreshPlannerIntelligence();
   savePlannerState({ silent: true });
   updateStatus('Week ' + weekKey.toUpperCase() + ' synced to calendar');
+}
+
+function getWeekdayIndexFromCard(card, fallbackIndex) {
+  const day = getDayName(card).slice(0, 3).toLowerCase();
+  const dayMap = {
+    sun: 0,
+    mon: 1,
+    tue: 2,
+    wed: 3,
+    thu: 4,
+    fri: 5,
+    sat: 6
+  };
+  return Object.prototype.hasOwnProperty.call(dayMap, day) ? dayMap[day] : fallbackIndex;
 }
 
 function applyCalendarToPlan(weekKey, planId) {
@@ -366,10 +380,19 @@ function applyCalendarToPlan(weekKey, planId) {
     return;
   }
 
+  const dayGrid = plan.querySelector('.day-grid');
+  if (!dayGrid) {
+    return;
+  }
+
+  const startWeekday = start.getDay();
   const today = new Date();
-  const dayCards = [...plan.querySelectorAll('.day-card')];
-  dayCards.forEach((card, index) => {
-    const date = addDays(start, index);
+  const dayCards = [...dayGrid.querySelectorAll('.day-card')];
+  const mapped = dayCards.map((card, index) => {
+    const cardWeekday = getWeekdayIndexFromCard(card, index % 7);
+    const offsetFromStart = (cardWeekday - startWeekday + 7) % 7;
+    const date = addDays(start, offsetFromStart);
+
     card.dataset.calendarDate = formatDateInput(date);
     card.classList.toggle('today-date', isSameDate(date, today));
 
@@ -388,7 +411,13 @@ function applyCalendarToPlan(weekKey, planId) {
 
     badge.textContent = formatShortDate(date);
     badge.title = formatLongDate(date);
+
+    return { card, offsetFromStart };
   });
+
+  mapped
+    .sort((a, b) => a.offsetFromStart - b.offsetFromStart)
+    .forEach(entry => dayGrid.appendChild(entry.card));
 }
 
 function applyCalendarSync() {
